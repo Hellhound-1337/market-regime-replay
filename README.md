@@ -1,8 +1,12 @@
 # Market Regime Replay
 
-I set out to compare stress indicators without accidentally letting them see the future.
+**Fewer alerts can mean fewer false alarms. They can also mean a later warning.**
 
-## Demonstration
+In the historical 2007–08 review, the weighted indicator flagged 64 of 191 observations below a retrospective stress threshold. Its comparator flagged 110. In 2020 the difference narrowed to seven versus nine out of 134. These counts measure disagreement with a proxy. They cannot tell us what an analyst knew at the time.
+
+Run the fictional replay and compare the date of the first alert with the false alarms. The most useful check is whether the threshold was already fixed when the evaluation period began.
+
+## Run the example
 
 Requires Python 3.10 or later and a local browser. No accounts, services, or
 third-party packages are required.
@@ -13,26 +17,16 @@ Open the printed loopback URL. Run the default fictional comparison. The report 
 
 Stop the local server with Ctrl+C.
 
-## One replay for alerts, a separate clock for evidence
+## Two dates matter
 
-**Data flow.** Input rows → trailing features bounded by observed gaps → threshold fit using calibration only → dated historical replay → independent label comparison and delay/false-flag counts. Publisher event dates are separately cut off so a later policy release cannot become an apparently earlier explanation.
+The first is the observation date. The replay builds each feature from earlier data, respects gaps and estimates the threshold from a separate calibration window. Only observations with a known reference label contribute to the false-alarm and delay scores.
 
-**Decision and evidence.** The weighted comparator trades sensitivity against fewer false flags. Below the retrospective OFR proxy, the reported comparison was 64 versus 110 of 191 observations in 2007–08 and 7 versus 9 of 134 in 2020. Those denominators describe disagreement with this volatility proxy, not true market distress. Estimating the percentile from the evaluation sample would put future evidence into past thresholds; the replay keeps calibration separate.
+The second is the publication date. A later policy release cannot explain an earlier observation in the dated replay. The historical comparison drew on Treasury and Office of Financial Research data. The available archives do not establish exactly which revisions were available on each original release date.
 
-**Sources, limits and next test.** Use the separate original dated Treasury and OFR evidence for interpretation, not as an assumed live pipeline. Backfill vintage is unverified. A next experiment would retain actual release vintages and define separate criteria for missing dates, time to detection, and false episodes before looking at outcomes.
+## Check the calculations
 
-**Reproduce the screened snapshot.** Run `python3 -B forge_app.py --port 0`, open the printed loopback URL, and run the default fictional comparison. Inspect calibration versus holdout and compare delay with false alarms. Ctrl+C ends the server. The portable demonstration does not need archival provider data; the historical dated-policy demonstration is a separate evidence path.
+From the repository root, run the local tests.
 
-## Checkout map
+    python3 -B -m unittest discover -s tests
 
-- [forge_app.py](forge_app.py)
-
-## Visual evidence
-
-No screenshot is bundled with this review snapshot. The professional case study retains the existing labeled visual evidence.
-
-[Professional case study](https://app.notion.com/p/43298b9d180981ae8ee5cab379273dff)
-
-## Sources and redistribution
-
-Private review snapshot; no public distribution license is granted here.
+Three checks depend on the pinned Treasury archive at `forge_data/treasury_10y_2020_early.csv`. The full suite reports two errors and one failed assertion without that file. The fictional replay remains available.
